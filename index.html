@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Link Redirector</title>
+    <script>
+        window.onload = function() {
+            // URL에서 ?h= 뒤에 오는 값을 가져옵니다.
+            const urlParams = new URLSearchParams(window.location.search);
+            const hex = urlParams.get('h');
+
+            if (hex) {
+                try {
+                    // Hex(16진수)를 다시 일반 문자로 변환합니다.
+                    let str = '';
+                    for (let n = 0; n < hex.length; n += 2) {
+                        str += String.fromCharCode(parseInt(hex.substr(n, 2), 16));
+                    }
+                    // 변환된 주소로 이동합니다.
+                    window.location.href = str;
+                } catch (e) {
+                    document.body.innerText = "잘못된 링크 형식입니다.";
+                }
+            } else {
+                document.body.innerText = "연결할 대상이 없습니다.";
+            }
+        }
+    </script>
+</head>
+<body>
+    <p>잠시 후 이동합니다...</p>
+</body>
+</html>
